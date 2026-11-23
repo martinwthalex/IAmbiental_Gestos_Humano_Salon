@@ -31,7 +31,7 @@
 
 ---
 
-### Tarea 1: Proyecto base desde la plantilla
+### Task 1: Proyecto base desde la plantilla
 
 **Files:**
 - Create: `index.html`, `index.js`, `style.css` (copia exacta de `p2-plantilla/`), `README.md` (provisional, se reescribe en la Tarea 8), `package.json`, `.gitignore`, `tests/fixtures/hands.mjs`, `tests/fixtures.test.mjs`
@@ -50,7 +50,7 @@
 - [ ] **Paso 5:** `npm test` → PASS.
 - [ ] **Paso 6:** Commit `chore: proyecto base desde la plantilla P2 y manos sintéticas para pruebas`.
 
-### Tarea 2: Medidas de la mano (`gestures.js`)
+### Task 2: Medidas de la mano (`gestures.js`)
 
 **Files:**
 - Create: `gestures.js`, `tests/gestures.test.mjs`
@@ -82,7 +82,7 @@
 - [ ] **Paso 4:** `npm test` → PASS.
 - [ ] **Paso 5:** Commit `feat: medidas de la mano relativas a su tamaño`.
 
-### Tarea 3: Configuración y controlador: activación, gestos estáticos y defensas
+### Task 3: Configuración y controlador: activación, gestos estáticos y defensas
 
 **Files:**
 - Create: `configs.js`, `controller.js`, `tests/controller-static.test.mjs`
@@ -126,7 +126,7 @@
 - [ ] **Paso 4:** `npm test` → PASS.
 - [ ] **Paso 5:** Commit `feat: controlador con activación OK, gestos estáticos y defensas`.
 
-### Tarea 4: Gestos dinámicos: deslizamiento y volumen
+### Task 4: Gestos dinámicos: deslizamiento y volumen
 
 **Files:**
 - Modify: `controller.js`
@@ -151,7 +151,7 @@
 - [ ] **Paso 4:** `npm test` → PASS (también las pruebas de la Tarea 3).
 - [ ] **Paso 5:** Commit `feat: deslizamiento para avanzar o retroceder y volumen por gesto`.
 
-### Tarea 5: Integración en la página (en vivo)
+### Task 5: Integración en la página (en vivo)
 
 **Files:**
 - Modify: `index.js` (sección 3: `const now = performance.now()` pasado a `detectForVideo` y a `recognizeGestures(result, now)`; la sección 6 se reescribe; la sección 7 no cambia), `index.html`, `style.css` (estilos añadidos al final)
@@ -180,7 +180,7 @@
 - [ ] **Paso 6:** Verificación en el navegador: servir con `npx serve` y abrir la página. Esperado: la página carga y el estado muestra «MediaPipe Tasks Vision 1.2.2 · delegado: …», sin errores en la consola; el selector de versión cambia `#mode` a «Sin defensas: siempre escucha» o «Mando en reposo»; «Reabrir vídeo» vuelve a mostrar el reproductor. Si el navegador del entorno no da acceso a la cámara, se dice en el informe y la prueba con cámara queda para el usuario.
 - [ ] **Paso 7:** Commit `feat: mando gestual integrado en la plantilla con grabación`.
 
-### Tarea 6: Repetición y métricas
+### Task 6: Repetición y métricas
 
 **Files:**
 - Modify: `recording.js`
@@ -217,7 +217,7 @@
 - [ ] **Paso 7 (opcional, si da tiempo):** Barrido de `holdMs` ×{0; 0,25; 0,5; 0,75; 1; 1,5} con una gráfica SVG hecha a mano (aciertos e involuntarias frente a la mediana de reacción).
 - [ ] **Paso 8:** Commit `feat: repetición de grabaciones con ablación de defensas`.
 
-### Tarea 7: Calibración asistida y repaso de umbrales
+### Task 7: Calibración asistida y repaso de umbrales
 
 **Files:**
 - Modify: `configs.js` (solo si la verificación lo pide), `index.html` (leyenda del panel de medidas)
@@ -226,7 +226,7 @@
 - [ ] **Paso 2:** `npm test` → PASS (ninguna prueba depende de la leyenda).
 - [ ] **Paso 3:** Commit `docs: guía de calibración en el panel de medidas`.
 
-### Tarea 8: README, borrador de la memoria y guion del vídeo
+### Task 8: README, borrador de la memoria y guion del vídeo
 
 **Files:**
 - Create/Modify: `README.md`, `docs/memoria.md`, `docs/guion-video.md`

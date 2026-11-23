@@ -87,6 +87,16 @@ test("exclusión: deslizar la derecha con la palma izquierda levantada no avanza
   assert.ok(run("sin-defensas", 1800, hands).some((a) => a.type === "forward"));
 });
 
+test("salida: motion da dx y dy de la muñeca derecha para el panel de medidas", () => {
+  const controller = createController(makeConfig("final"));
+  const x = path([[0, 0.5], [300, 0.35]]);
+  let out;
+  for (const { now, frame } of sequence(30, 334, (t) => ({ hands: [swipeHand(x(t))] }))) out = controller.update(frame, now);
+  assert.ok(Math.abs(out.motion.dx - -1.5) < 1e-9, `dx=${out.motion.dx}`);
+  assert.ok(Math.abs(out.motion.dy) < 1e-9);
+  assert.deepEqual(createController(makeConfig("final")).update({ hands: [] }, 0).motion, { dx: 0, dy: 0 });
+});
+
 test("pocos FPS (10 fps, como con CPU): un deslizamiento de −1,5 en 300 ms sigue avanzando una vez", () => {
   const x = path([[1200, 0.5], [1500, 0.35]]);
   assert.deepEqual(run("final", 2500, okThen((t) => [swipeHand(x(t))]), 10).map((a) => a.type), ["forward"]);

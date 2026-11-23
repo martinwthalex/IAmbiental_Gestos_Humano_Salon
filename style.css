@@ -114,3 +114,86 @@ button {
   margin: 0;
   font-family: ui-monospace, monospace;
 }
+
+/* ───────── Añadidos para la P2 (lo anterior es la plantilla, sin cambios) ───────── */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+
+.toolbar select,
+.recording input,
+.recording select {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+}
+
+/* Retroalimentación anticipada: nombre del gesto y barra que se llena durante el tiempo mínimo */
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2rem;
+  margin: 0.5rem 0;
+}
+
+#feedback {
+  min-width: 18ch;
+  font-weight: bold;
+}
+
+#feedbackBar {
+  flex: 1;
+  height: 1rem;
+  accent-color: #2e7d32;
+}
+
+.gestures ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+#measures {
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+
+.recording {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+#recStatus {
+  font-family: ui-monospace, monospace;
+}
+
+.marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.marks button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.marks .count {
+  margin-left: auto;
+  font-family: ui-monospace, monospace;
+}
+
+kbd {
+  font-family: ui-monospace, monospace;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  padding: 0 0.3rem;
+}

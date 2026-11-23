@@ -258,7 +258,15 @@ export function createController(config) {
       }
     }
 
-    return { actions, mode: modeOf(now), feedback, candidates, measures };
+    // Desplazamiento actual de la muñeca derecha (para calibrar minDisp en el panel de medidas)
+    const motion = roles.Right
+      ? {
+          dx: displacement(roles.Right, now, P.swipe.windowMs, "x"),
+          dy: displacement(roles.Right, now, P.volume.windowMs, "y"),
+        }
+      : { dx: 0, dy: 0 };
+
+    return { actions, mode: modeOf(now), feedback, candidates, measures, motion };
   }
 
   return { update, reset, config };

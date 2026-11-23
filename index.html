@@ -12,7 +12,18 @@
       <h1>El mando gestual del salón</h1>
       <p id="status" role="status">Cargando MediaPipe…</p>
 
-      <button id="btnCamera" type="button" disabled>Activar cámara</button>
+      <div class="toolbar">
+        <button id="btnCamera" type="button" disabled>Activar cámara</button>
+        <!-- Versión para la evaluación: sin defensas (solo los gestos) o final. También con ?version= -->
+        <label>
+          Versión
+          <select id="version">
+            <option value="final">Final (con defensas)</option>
+            <option value="sin-defensas">Sin defensas (solo los gestos)</option>
+          </select>
+        </label>
+        <a href="replay.html">Repetir grabaciones →</a>
+      </div>
 
       <div class="layout">
         <section aria-label="Cámara">
@@ -29,16 +40,65 @@
           <video id="player" src="video.mp4" controls playsinline loop></video>
           <!-- aria-live: los lectores de pantalla anuncian si el mando está activado -->
           <p id="mode" class="mode" aria-live="polite">Mando en reposo</p>
+          <!-- Retroalimentación anticipada: qué gesto se está reconociendo y cuánto falta -->
+          <div class="feedback">
+            <span id="feedback">–</span>
+            <progress id="feedbackBar" max="1" value="0" aria-label="Progreso del gesto"></progress>
+          </div>
+          <button id="btnReopen" type="button">Reabrir vídeo</button>
+          <details class="gestures">
+            <summary>Gestos</summary>
+            <ul>
+              <li><strong>Activar</strong>: signo OK con la mano derecha, 1 s. El mando escucha 5 s y cada orden los renueva.</li>
+              <li><strong>Avanzar / retroceder</strong>: mano derecha abierta, dedos hacia arriba, deslizar hacia tu derecha o tu izquierda (±10 s).</li>
+              <li><strong>Cerrar</strong>: puño con la mano derecha.</li>
+              <li><strong>Volumen</strong>: índice derecho extendido y palma izquierda hacia la cámara; sube o baja la mano derecha (±10 %).</li>
+              <li><strong>Pausar / reanudar</strong>: las dos palmas hacia la cámara, quietas.</li>
+              <li><strong>Silenciar</strong>: mano derecha en «pico cerrado» (las yemas tocan el pulgar).</li>
+            </ul>
+          </details>
         </section>
       </div>
 
       <h2>Resultados</h2>
       <dl id="results">
+        <dt>Versión</dt><dd id="versionName">–</dd>
         <dt>Manos detectadas</dt><dd id="numHands">–</dd>
         <dt>Mano izquierda</dt><dd id="leftHand">–</dd>
         <dt>Mano derecha</dt><dd id="rightHand">–</dd>
+        <dt>Último tiempo de reacción</dt><dd id="reaction">–</dd>
         <dt>Fotogramas por segundo</dt><dd id="fps">–</dd>
       </dl>
+
+      <details id="measuresPanel">
+        <summary>Medidas (calibración)</summary>
+        <div id="measuresHelp" class="hint"></div>
+        <pre id="measures">–</pre>
+      </details>
+
+      <h2>Grabación para la evaluación</h2>
+      <p>
+        Graba solo los puntos de las manos (no la imagen) para repetirlos después en
+        <a href="replay.html">la página de repetición</a> con cada versión y cada defensa.
+      </p>
+      <div class="recording">
+        <label>Participante <input id="recParticipant" type="text" value="P1" size="6" /></label>
+        <label>
+          Sesión
+          <select id="recSession">
+            <option value="intencionados">Intentos intencionados (10 por gesto)</option>
+            <option value="actividad">Actividad normal (3 min)</option>
+          </select>
+        </label>
+        <label>Distancia (m) <input id="recDistance" type="number" min="0.5" max="5" step="0.1" value="1.5" /></label>
+        <button id="btnRecord" type="button">Grabar</button>
+        <span id="recStatus" aria-live="polite">Sin grabar</span>
+      </div>
+      <p class="hint">
+        En la sesión de intentos, marca el <strong>inicio de cada intento</strong> con la tecla o el botón del gesto
+        que vas a pedir:
+      </p>
+      <div id="marks" class="marks"></div>
 
       <h2>Registro de acciones</h2>
       <p>Cada acción sobre el reproductor queda registrada. Úsalo en la evaluación para contar aciertos y activaciones involuntarias.</p>

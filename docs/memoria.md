@@ -10,7 +10,7 @@ La plantilla de la práctica detecta las manos con MediaPipe Hand Landmarker 1.2
 
 Separar la lógica del navegador tiene dos ventajas:
 
-- Se puede **probar sin cámara**: 54 pruebas automáticas con manos sintéticas (`npm test`).
+- Se puede **probar sin cámara**: 56 pruebas automáticas con manos sintéticas (`npm test`).
 - Es **determinista**: los mismos fotogramas dan siempre las mismas acciones, lo que permite grabar y repetir (§6).
 
 Todas las medidas de forma son **relativas al tamaño de la mano**: se calculan con `worldLandmarks` y se dividen por la distancia muñeca–MCP del corazón (0–9). Las de movimiento se calculan con `landmarks` y se dividen por esa misma distancia en la imagen. Así valen lo mismo cerca y lejos de la cámara y con manos grandes o pequeñas.
@@ -96,7 +96,7 @@ La versión **sin defensas** son solo los gestos. Cada gesto dispara en el prime
 | Sin defensas | Silenciar | ⟪⟫ | ⟪⟫ | ⟪⟫ |
 | Final | Silenciar | ⟪⟫ | ⟪⟫ | ⟪⟫ |
 
-**Ablación** (grabaciones de la versión final repetidas quitando una defensa cada vez):
+**Ablación**: la versión final quitando una defensa cada vez, con la misma entrada para todas las configuraciones (los intentos grabados con la versión final, en los que se hace el OK, y todas las sesiones de actividad). La tabla anterior, en cambio, evalúa cada versión con sus propias grabaciones, que equivale a los datos en vivo.
 
 | Configuración | Aciertos | Involuntarias | Reacción (mediana) |
 | --- | --- | --- | --- |

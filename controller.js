@@ -9,6 +9,14 @@ const LONG_FINGERS = ["index", "middle", "ring", "pinky"];
 // Gestos estáticos: forma → tipo de acción
 const STATIC = { ok: "activate", fist: "close", beak: "mute", pause: "pause" };
 
+// Gestos dinámicos: postura + desplazamiento de la muñeca derecha en una ventana de tiempo.
+// Los datos no están en espejo: si la persona mueve la mano hacia SU derecha, la x de la imagen
+// disminuye (dx < 0) → avanzar. Subir la mano hace disminuir la y (dy < 0) → subir el volumen.
+const DYNAMIC = [
+  { pose: "swipePose", axis: "x", params: "swipe", neg: "forward", pos: "backward", amount: (p) => p.swipe.seekS },
+  { pose: "volumePose", axis: "y", params: "volume", neg: "volumeUp", pos: "volumeDown", amount: (p) => p.volume.step },
+];
+
 // Umbral con histéresis. below = true: el rasgo está activo por debajo del umbral.
 class Hyst {
   constructor({ enter, exit }, below, enabled) {
@@ -87,12 +95,16 @@ export function createController(config) {
   const P = config.params;
   let roles;
   let timers;
+  let poses;
+  let lockUntil;
   let activeUntil;
   let cooldownUntil;
 
   function reset() {
     roles = { Right: null, Left: null };
     timers = Object.fromEntries(Object.keys(STATIC).map((shape) => [shape, { state: "idle", since: 0 }]));
+    poses = Object.fromEntries(DYNAMIC.map((g) => [g.pose, { since: null, prev: { neg: false, pos: false } }]));
+    lockUntil = {}; // antirrebote: instante hasta el que cada tipo de acción dinámica está bloqueado
     activeUntil = -Infinity;
     cooldownUntil = -Infinity;
   }
@@ -117,6 +129,14 @@ export function createController(config) {
     const dt = (current.t - oldest.t) / 1000;
     if (!(dt > 0) || !(current.size2D > 0)) return 0;
     return Math.hypot(current.x - oldest.x, current.y - oldest.y) / current.size2D / dt;
+  }
+
+  // Desplazamiento de la muñeca en un eje durante la ventana, en tamaños de mano
+  function displacement(role, now, windowMs, axis) {
+    const { history } = role;
+    const current = history.at(-1);
+    const oldest = history.find((s) => s.t >= now - windowMs) ?? current;
+    return current.size2D > 0 ? (current[axis] - oldest[axis]) / current.size2D : 0;
   }
 
   function modeOf(now) {
@@ -171,17 +191,19 @@ export function createController(config) {
     const candidates = Object.keys(shapes).filter((s) => shapes[s]);
     const excluded = D.exclusion && candidates.length > 1;
 
+    // Ejecuta la orden si las defensas lo permiten; devuelve si se ha ejecutado
     function fire(type, arg = null) {
       if (type === "activate") {
         if (D.activation) activeUntil = now + P.activationWindowMs;
         actions.push({ type, arg });
-        return;
+        return true;
       }
-      if (D.activation && now >= activeUntil) return; // mando en reposo
-      if (D.cooldown && now < cooldownUntil) return; // tiempo de espera
+      if (D.activation && now >= activeUntil) return false; // mando en reposo
+      if (D.cooldown && (now < cooldownUntil || now < (lockUntil[type] ?? -Infinity))) return false; // espera
       actions.push({ type, arg });
       if (D.cooldown) cooldownUntil = now + P.cooldownMs;
       if (D.activation) activeUntil = type === "close" ? now : now + P.activationWindowMs;
+      return true;
     }
 
     let feedback = { gesture: null, progress: 0 };
@@ -209,6 +231,30 @@ export function createController(config) {
       } else {
         const progress = (now - timer.since) / hold;
         if (progress >= feedback.progress) feedback = { gesture: type, progress };
+      }
+    }
+
+    // Gestos dinámicos: postura estable y desplazamiento rápido, por flanco y en cada dirección
+    for (const g of DYNAMIC) {
+      const state = poses[g.pose];
+      if (!shapes[g.pose] || excluded) {
+        state.since = null;
+        state.prev = { neg: false, pos: false };
+        continue;
+      }
+      state.since ??= now;
+      const { windowMs, minDisp } = P[g.params];
+      const disp = displacement(roles.Right, now, windowMs, g.axis);
+      const stable = !D.hold || now - state.since >= P.holdMs.pose;
+      for (const [dir, type, opposite, sign] of [
+        ["neg", g.neg, g.pos, -1],
+        ["pos", g.pos, g.neg, 1],
+      ]) {
+        const cond = sign * disp > minDisp;
+        if (cond && !state.prev[dir] && stable && fire(type, -sign * g.amount(P))) {
+          if (D.cooldown) lockUntil[opposite] = now + P.oppositeLockMs; // la vuelta de la mano no cuenta
+        }
+        state.prev[dir] = cond; // un flanco que no se ejecuta se consume: hay que repetir el gesto
       }
     }
 

@@ -193,6 +193,19 @@ export function toCSV(rows) {
 
 const sum = (items, pick) => items.reduce((total, item) => total + pick(item), 0);
 
+// Tabla del enunciado («datos en vivo»): cada versión solo con las grabaciones hechas con ella
+export function liveSet(recordings, version) {
+  return recordings.filter((rec) => rec.meta.version === version);
+}
+
+// Misma entrada para todas las configuraciones (ablación y barrido): los intentos grabados con la
+// versión final, en los que la persona hace el OK antes de cada orden, y todas las sesiones de
+// actividad, que valen para cualquier versión. Los intentos grabados sin defensas no tienen OK:
+// con una configuración con gesto de activación no darían ningún acierto.
+export function ablationSet(recordings) {
+  return recordings.filter((rec) => rec.meta.sesion === "actividad" || rec.meta.version === "final");
+}
+
 /**
  * Evalúa varias grabaciones con varias configuraciones.
  * @param {ReturnType<typeof parseRecording>[]} recordings  sesiones «intencionados» y «actividad»

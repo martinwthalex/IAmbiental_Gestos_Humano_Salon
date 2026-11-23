@@ -1,7 +1,7 @@
 // Página de repetición: carga grabaciones, las pasa por cada configuración y muestra las tablas.
 // Toda la lógica está en recording.js (probada con npm test); aquí solo está la interfaz.
 import { CONFIG_NAMES, DEFENSES, PARAMS, makeConfig } from "./configs.js";
-import { parseRecording, evaluate, toCSV } from "./recording.js";
+import { parseRecording, evaluate, toCSV, liveSet, ablationSet } from "./recording.js";
 
 const DEFENSE_NAMES = {
   activation: "gesto de activación",
@@ -82,22 +82,29 @@ function run() {
     statusEl.textContent = "Elige al menos una configuración.";
     return;
   }
-  const { table, totals, reproducibility } = evaluate(recordings, selected);
-  const minutes = totals[0]?.activityMinutes ?? 0;
-  const minutesText = minutes ? `en ${minutes.toFixed(1)} min` : "sin sesión de actividad";
-
-  // Tabla del enunciado: las dos versiones que se comparan (las demás van en la ablación)
-  const header = ["Versión", "Gesto", "Aciertos", `Activaciones involuntarias (${minutesText})`, "Tiempo de reacción (mediana)", "Escala"];
-  const versions = table.filter((r) => r.config === "sin-defensas" || r.config === "final");
-  const mainRows = (versions.length ? versions : table).map((r) => [
-    configLabel(r.config),
-    r.label,
-    pct(r.hits, r.attempts),
-    String(r.involuntary),
-    ms(r.reactionMedianMs),
-    r.bucket,
-  ]);
+  // Tabla del enunciado: cada versión con SUS grabaciones (equivale a los datos en vivo)
+  const header = ["Versión", "Gesto", "Aciertos", "Activaciones involuntarias", "Tiempo de reacción (mediana)", "Escala"];
+  const mainRows = [];
+  for (const version of ["sin-defensas", "final"].filter((v) => selected.includes(v))) {
+    const live = evaluate(liveSet(recordings, version), [version]);
+    const minutes = live.totals[0].activityMinutes;
+    for (const r of live.table) {
+      mainRows.push([
+        configLabel(r.config),
+        r.label,
+        pct(r.hits, r.attempts),
+        minutes ? `${r.involuntary} en ${minutes.toFixed(1)} min` : "– (sin sesión de actividad)",
+        ms(r.reactionMedianMs),
+        r.bucket,
+      ]);
+    }
+  }
   fillTable(document.querySelector("#tableMain"), header, mainRows);
+
+  // Ablación y barrido: todas las configuraciones con la MISMA entrada (intentos de la final + actividad)
+  const same = ablationSet(recordings);
+  const { totals } = evaluate(same, selected);
+  const { reproducibility } = evaluate(recordings, []);
 
   // Ablación: totales por configuración y diferencia con la final
   const final = totals.find((t) => t.config === "final");
@@ -120,7 +127,7 @@ function run() {
       const holdMs = Object.fromEntries(Object.entries(PARAMS.holdMs).map(([k, v]) => [k, v * factor]));
       return { ...makeConfig("final", { holdMs }), name: `final ×${String(factor).replace(".", ",")}` };
     });
-    for (const t of evaluate(recordings, configs).totals) {
+    for (const t of evaluate(same, configs).totals) {
       sweepRows.push([t.config, pct(t.hits, t.attempts), String(t.involuntary), String(t.activations), ms(t.reactionMedianMs)]);
     }
     fillTable(document.querySelector("#tableSweep"), ["Tiempos mínimos", ...ablationHeader.slice(1)], sweepRows);

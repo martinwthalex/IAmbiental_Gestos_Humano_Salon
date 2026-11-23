@@ -15,6 +15,8 @@ import {
   sameActions,
   toCSV,
   evaluate,
+  liveSet,
+  ablationSet,
 } from "../recording.js";
 
 const R = (shape, opts = {}) => makeHand({ shape, at: { x: 0.35, y: 0.5 }, ...opts });
@@ -131,6 +133,28 @@ test("reproducibilidad: repetir una grabación con su versión da exactamente la
 test("toCSV: comillas dobles escapadas, como el registro de la plantilla", () => {
   assert.equal(toCSV([['a"b', "c"]]), '"a""b","c"');
   assert.equal(toCSV([["x"], ["y"]]), '"x"\n"y"');
+});
+
+test("liveSet: para la tabla del enunciado, cada versión solo con sus propias grabaciones", () => {
+  const recs = [intentional("final"), intentional("sin-defensas"), activity("final"), activity("sin-defensas")].map(parseRecording);
+  assert.deepEqual(liveSet(recs, "final").map((r) => `${r.meta.sesion}/${r.meta.version}`), ["intencionados/final", "actividad/final"]);
+  assert.deepEqual(liveSet(recs, "sin-defensas").map((r) => r.meta.version), ["sin-defensas", "sin-defensas"]);
+});
+
+test("ablationSet: intentos grabados con la final (con OK) y todas las sesiones de actividad", () => {
+  const recs = [intentional("final"), intentional("sin-defensas"), activity("final"), activity("sin-defensas")].map(parseRecording);
+  assert.deepEqual(
+    ablationSet(recs).map((r) => `${r.meta.sesion}/${r.meta.version}`),
+    ["intencionados/final", "actividad/final", "actividad/sin-defensas"],
+  );
+  // Por qué: con la versión sin defensas nadie hace el OK, y esos intentos con la final no dan aciertos
+  const noOk = makeRecording({
+    meta: { participante: "T", sesion: "intencionados", version: "sin-defensas" },
+    segments: [{ ms: 700, hands: () => [R("fist")], mark: "close" }, { ms: 300, hands: () => [] }],
+  });
+  const row = (config) => evaluate([parseRecording(noOk)], [config]).table.find((r) => r.label === "Cerrar el vídeo");
+  assert.equal(row("sin-defensas").hits, 1);
+  assert.equal(row("final").hits, 0);
 });
 
 test("evaluate: acepta configuraciones ya construidas (barrido del tiempo mínimo)", () => {

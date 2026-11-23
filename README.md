@@ -60,11 +60,14 @@ Con al menos 3 personas que no hayan programado el sistema, a ≥ 1,5 m (anota l
 2. **Intentos intencionados**: sesión «Intentos intencionados» → **Grabar**. Antes de cada intento, pulsa la tecla del gesto que vas a pedir (es la marca de inicio del intento): `0` activar · `1` avanzar · `2` retroceder · `3` cerrar · `4` subir volumen · `5` bajar volumen · `6` pausar · `7` silenciar. 10 intentos por gesto (por ejemplo, 5 de avanzar y 5 de retroceder). **Parar y descargar**.
 3. **Actividad normal**: sesión «Actividad normal (3 min)» → **Grabar**. Durante 3 minutos la persona habla gesticulando, bebe, mira el móvil… La grabación se para y se descarga sola.
 4. Repite 2 y 3 con la otra versión.
-5. Abre `replay.html`, carga todas las grabaciones y pulsa **Ejecutar**. Obtienes la tabla del enunciado (aciertos, involuntarias, reacción en ms y en la escala del enunciado), la ablación de las defensas, la comprobación de reproducibilidad y un CSV.
+5. Abre `replay.html`, carga todas las grabaciones y pulsa **Ejecutar**. Obtienes:
+   - la tabla del enunciado, con cada versión evaluada con sus propias grabaciones (equivale a los datos en vivo), con aciertos, involuntarias y reacción en ms y en la escala del enunciado;
+   - la ablación de las defensas, con la **misma entrada** para todas las configuraciones: los intentos grabados con la versión final (en la sin defensas nadie hace el OK) y todas las sesiones de actividad;
+   - la comprobación de reproducibilidad y un CSV.
 
 El registro de acciones de la plantilla (CSV) sigue funcionando igual y sirve para contrastar.
 
-Las grabaciones solo contienen los puntos de las manos, no imágenes. Para probar `replay.html` sin cámara: `node tools/demo-recording.mjs` genera dos grabaciones **sintéticas** en `grabaciones/`. No son datos de la evaluación.
+Las grabaciones solo contienen los puntos de las manos, no imágenes. Para probar `replay.html` sin cámara: `node tools/demo-recording.mjs` genera grabaciones **sintéticas** (las dos sesiones con cada versión) en `grabaciones/`. No son datos de la evaluación.
 
 ## Pruebas
 

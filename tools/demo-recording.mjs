@@ -64,13 +64,15 @@ for (let i = 0; i < 15; i++) {
 }
 
 mkdirSync("grabaciones", { recursive: true });
-const meta = { participante: "demo-sintetica", version: "final", distancia_m: null, notas: "Manos sintéticas generadas por código" };
-for (const [sesion, segments] of [
-  ["intencionados", intentionalSegments],
-  ["actividad", activitySegments],
-]) {
-  const rec = makeRecording({ meta: { ...meta, sesion }, segments });
-  const file = `grabaciones/demo-${sesion}.json`;
-  writeFileSync(file, JSON.stringify(rec));
-  console.log(`${file}: ${rec.frames.length} fotogramas, ${rec.marcas.length} marcas, ${rec.acciones.length} acciones en vivo`);
+const meta = { participante: "demo-sintetica", distancia_m: null, notas: "Manos sintéticas generadas por código" };
+for (const version of ["final", "sin-defensas"]) {
+  for (const [sesion, segments] of [
+    ["intencionados", intentionalSegments],
+    ["actividad", activitySegments],
+  ]) {
+    const rec = makeRecording({ meta: { ...meta, version, sesion }, segments });
+    const file = `grabaciones/demo-${sesion}-${version}.json`;
+    writeFileSync(file, JSON.stringify(rec));
+    console.log(`${file}: ${rec.frames.length} fotogramas, ${rec.marcas.length} marcas, ${rec.acciones.length} acciones en vivo`);
+  }
 }

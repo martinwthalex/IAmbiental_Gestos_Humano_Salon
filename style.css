@@ -197,3 +197,32 @@ kbd {
   border-radius: 0.25rem;
   padding: 0 0.3rem;
 }
+
+/* Página de repetición */
+.configs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 1rem 0;
+}
+
+table.data {
+  border-collapse: collapse;
+  font-family: ui-monospace, monospace;
+  margin-bottom: 1rem;
+}
+
+table.data th,
+table.data td {
+  border: 1px solid #888;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+}
+
+/* Tablas anchas: se desplazan dentro de su contenedor en pantallas estrechas */
+@media (max-width: 760px) {
+  table.data {
+    display: block;
+    overflow-x: auto;
+  }
+}

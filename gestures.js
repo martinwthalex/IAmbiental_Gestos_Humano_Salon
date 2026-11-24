@@ -67,6 +67,14 @@ export function tipsToThumb(world) {
   return out;
 }
 
+// Pulgar junto al índice (círculo 👌): distancia mínima de la punta del pulgar al PIP, DIP o punta del
+// índice. A 1 m el modelo no ve bien el contacto exacto de las dos puntas (la pinza 4–8 sale ≈ 0,6 en la
+// calibración), pero el pulgar sí queda cerca de algún punto del índice.
+export function thumbToIndex(world) {
+  const tip = world[THUMB_TIP];
+  return ratio(Math.min(distance(tip, world[6]), distance(tip, world[7]), distance(tip, world[8])), handSize(world));
+}
+
 // Pulgar recogido: distancia de la punta del pulgar al MCP del corazón (el pulgar no tiene PIP)
 export function thumbTuck(world) {
   return ratio(distance(world[THUMB_TIP], world[MIDDLE_MCP]), handSize(world));
@@ -113,6 +121,7 @@ export function measureHand(hand) {
   return {
     ext,
     pinch: pinchRatio(world),
+    thumbToIndex: thumbToIndex(world),
     tips: tipsToThumb(world),
     thumbTuck: thumbTuck(world),
     facing: palmFacing(world, handedness),

@@ -6,6 +6,7 @@ import {
   fingerExtension,
   pinchRatio,
   tipsToThumb,
+  thumbToIndex,
   thumbTuck,
   palmFacing,
   fingersUp,
@@ -28,6 +29,14 @@ test("pinza: OK < 0,3 con el corazón lejos del pulgar; abierta > 0,6", () => {
   assert.ok(pinchRatio(ok) < 0.3);
   assert.ok(tipsToThumb(ok).middle > 0.6);
   assert.ok(pinchRatio(makeHand({ shape: "open" }).world) > 0.6);
+});
+
+test("círculo 👌 a 1 m: la pinza a la punta es grande, pero el pulgar queda cerca del índice", () => {
+  const loose = makeHand({ shape: "okLoose" }).world;
+  assert.ok(pinchRatio(loose) > 0.5, `pinza ${pinchRatio(loose)}`);
+  assert.ok(thumbToIndex(loose) < 0.5, `pulgar→índice ${thumbToIndex(loose)}`);
+  assert.ok(fingerExtension(loose, "index") < 1.12, `ext índice ${fingerExtension(loose, "index")}`);
+  assert.ok(thumbToIndex(makeHand({ shape: "open" }).world) > thumbToIndex(loose));
 });
 
 test("pico: yemas de índice, corazón y anular < 0,35 del pulgar, meñique < 0,5 y dedos sin doblar", () => {

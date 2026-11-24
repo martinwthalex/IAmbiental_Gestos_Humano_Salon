@@ -117,18 +117,18 @@ console.log(
 
 console.log("\nAciertos por gesto al repetir los intentos:");
 const shadow = replay(intent, makeConfig("sin-defensas"));
-for (const name of ["sin-defensas", "final"]) {
+for (const name of ["sin-defensas", "final", "final-sin-activation"]) {
   const score = scoreIntentional(intent, replay(intent, makeConfig(name)), shadow);
   const line = Object.entries(score)
     .filter(([, s]) => s.attempts)
     .map(([g, s]) => `${NAMES[g]} ${s.hits}/${s.attempts}`)
     .join(" · ");
-  console.log(`  ${name.padEnd(13)} ${line}`);
+  console.log(`  ${name.padEnd(21)} ${line}`);
 }
 if (activityFile) {
   const activity = load(activityFile);
   const minutes = (activity.frames.at(-1).t - activity.frames[0].t) / 60000;
-  for (const name of ["sin-defensas", "final"]) {
+  for (const name of ["sin-defensas", "final", "final-sin-activation"]) {
     const events = replay(activity, makeConfig(name));
     const count = {};
     for (const e of events) count[e.type] = (count[e.type] ?? 0) + 1;

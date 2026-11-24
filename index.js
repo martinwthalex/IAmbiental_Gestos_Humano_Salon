@@ -252,7 +252,7 @@ function showMeasures({ measures, candidates, motion }) {
     m
       ? [
           `  extensión  índice ${n(m.ext.index)}  corazón ${n(m.ext.middle)}  anular ${n(m.ext.ring)}  meñique ${n(m.ext.pinky)}`,
-          `  pinza ${n(m.pinch)}   yemas→pulgar ${n(m.tips.index)} / ${n(m.tips.middle)} / ${n(m.tips.ring)} / ${n(m.tips.pinky)}   pulgar recogido ${n(m.thumbTuck)}`,
+          `  pulgar→índice ${n(m.thumbToIndex)}   pinza ${n(m.pinch)}   yemas→pulgar ${n(m.tips.index)} / ${n(m.tips.middle)} / ${n(m.tips.ring)} / ${n(m.tips.pinky)}   pulgar recogido ${n(m.thumbTuck)}`,
           `  palma hacia la cámara ${n(m.facing)}   dedos hacia arriba ${n(m.up)}   tamaño en imagen ${n(m.size2D)}`,
         ].join("\n")
       : "  –";

@@ -10,7 +10,7 @@ Mando gestual para la televisión del salón con **MediaPipe Hand Landmarker 1.2
    - Live Server en VS Code.
 
    Con `python -m http.server` el vídeo se reproduce, pero no se puede saltar a otro instante.
-3. Pulsa **Activar cámara**. Siéntate a la distancia del sofá (≥ 1,5 m).
+3. Pulsa **Activar cámara**. Siéntate a la distancia del sofá. Los umbrales están calibrados a 1 m (ver «Calibración»).
 
 | URL | Qué abre |
 | --- | --- |

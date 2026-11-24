@@ -38,24 +38,35 @@ const BEAK = {
 // Signo OK: el índice forma un círculo con el pulgar
 const OK_INDEX = [p(0.035, -0.11, -0.01), p(0.045, -0.12, -0.03), p(0.055, -0.105, -0.035)];
 
+// Círculo «real» a 1 m (como en la calibración): índice medio doblado y la punta del pulgar junto a su
+// DIP, pero lejos de su punta (pinza 4–8 ≈ 0,58, muy por encima del umbral clásico de 0,30)
+const OK_LOOSE_INDEX = [p(0.035, -0.11, -0.01), p(0.045, -0.125, -0.03), p(0.04, -0.1, -0.06)];
+const OK_LOOSE_THUMB = [p(0.02, -0.02), p(0.045, -0.04), p(0.06, -0.07, -0.01), p(0.065, -0.1, -0.02)];
+
 function canonical(shape) {
   const fingerShape = {
     open: { 5: "ext", 9: "ext", 13: "ext", 17: "ext", thumb: "spread" },
     fist: { 5: "curl", 9: "curl", 13: "curl", 17: "curl", thumb: "tucked" },
     pointer: { 5: "ext", 9: "curl", 13: "curl", 17: "curl", thumb: "tucked" },
     ok: { 5: "ok", 9: "ext", 13: "ext", 17: "ext", thumb: "ok" },
+    okLoose: { 5: "okLoose", 9: "ext", 13: "ext", 17: "ext", thumb: "okLoose" },
     beak: { 5: "beak", 9: "beak", 13: "beak", 17: "beak", thumb: "beak" },
   }[shape];
   if (!fingerShape) throw new Error(`Forma desconocida: ${shape}`);
 
   const hand = Array(21);
   hand[0] = p(0, 0);
-  THUMB[fingerShape.thumb].forEach((pt, k) => (hand[1 + k] = pt));
+  (fingerShape.thumb === "okLoose" ? OK_LOOSE_THUMB : THUMB[fingerShape.thumb]).forEach((pt, k) => (hand[1 + k] = pt));
   for (const mcp of [5, 9, 13, 17]) {
     hand[mcp] = MCP[mcp];
     const kind = fingerShape[mcp];
-    const rest =
-      kind === "ext" ? extended(MCP[mcp]) : kind === "curl" ? curled(MCP[mcp]) : kind === "ok" ? OK_INDEX : BEAK[mcp];
+    const rest = {
+      ext: () => extended(MCP[mcp]),
+      curl: () => curled(MCP[mcp]),
+      ok: () => OK_INDEX,
+      okLoose: () => OK_LOOSE_INDEX,
+      beak: () => BEAK[mcp],
+    }[kind]();
     rest.forEach((pt, k) => (hand[mcp + 1 + k] = pt));
   }
   return hand;

@@ -42,8 +42,8 @@ for (let round = 0; round < 2; round++) {
     ...swipe("forward", 0.5, 0.35),
     ...swipe("backward", 0.35, 0.5),
     ...attempt("close", [{ ms: 700, hands: () => [right("fist")] }]),
-    ...volume("volumeUp", 0.6, 0.5),
-    ...volume("volumeDown", 0.5, 0.6),
+    ...volume("volumeUp", 0.62, 0.48),
+    ...volume("volumeDown", 0.48, 0.62),
     ...attempt("pause", [{ ms: 700, hands: () => [right("open"), leftPalm()] }]),
     ...attempt("mute", [{ ms: 600, hands: () => [right("beak")] }]),
   );

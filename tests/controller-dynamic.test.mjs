@@ -65,14 +65,14 @@ test("antirrebote solo con el bloqueo de dirección (sin tiempo de espera global
   assert.deepEqual(run(config, 3000, okThen((t) => [swipeHand(x(t))])).map((a) => a.type), ["forward"]);
 });
 
-test("volumen: índice derecho + palma izquierda; subir la mano 1 tamaño en 300 ms → +0,1; bajarla → −0,1", () => {
+test("volumen: índice derecho + palma izquierda; subir la mano 1,3 tamaños en 300 ms → +0,1; bajarla → −0,1", () => {
   const volumeHands = (y) => [
     makeHand({ shape: "pointer", at: { x: 0.35, y }, scale2D: SCALE }),
     makeHand({ shape: "open", handedness: "Left", at: { x: 0.7, y: 0.5 }, scale2D: SCALE }),
   ];
-  const upY = path([[1200, 0.6], [1500, 0.6 - SCALE]]);
+  const upY = path([[1200, 0.6], [1500, 0.6 - 1.3 * SCALE]]);
   assert.deepEqual(run("final", 2500, okThen((t) => volumeHands(upY(t)))).map((a) => [a.type, a.arg]), [["volumeUp", 0.1]]);
-  const downY = path([[1200, 0.5], [1500, 0.5 + SCALE]]);
+  const downY = path([[1200, 0.5], [1500, 0.5 + 1.3 * SCALE]]);
   assert.deepEqual(run("final", 2500, okThen((t) => volumeHands(downY(t)))).map((a) => [a.type, a.arg]), [["volumeDown", -0.1]]);
 });
 
@@ -85,6 +85,19 @@ test("exclusión: deslizar la derecha con la palma izquierda levantada no avanza
   );
   assert.deepEqual(run("final", 1800, hands), []);
   assert.ok(run("sin-defensas", 1800, hands).some((a) => a.type === "forward"));
+});
+
+test("deslizar rápido con la mano perdida 150 ms a mitad del movimiento sigue retrocediendo (como en la calibración)", () => {
+  // Latigazo de revés: la muñeca salta 1,5 tamaños de mano y MediaPipe pierde la mano 150 ms durante el salto
+  const x = path([[1200, 0.35], [1300, 0.4], [1450, 0.5]]);
+  const hands = okThen((t) => (t > 1300 && t < 1450 ? [] : [swipeHand(x(t))]));
+  assert.deepEqual(run("final", 2500, hands).map((a) => a.type), ["backward"]);
+});
+
+test("si la mano desaparece más tiempo que la gracia (600 ms), el movimiento no se une a través del hueco", () => {
+  const x = path([[1200, 0.35], [1300, 0.36], [1950, 0.5]]);
+  const hands = okThen((t) => (t > 1300 && t < 1900 ? [] : [swipeHand(x(t))]));
+  assert.deepEqual(run("final", 2800, hands), []);
 });
 
 test("salida: motion da dx y dy de la muñeca derecha para el panel de medidas", () => {
@@ -100,4 +113,21 @@ test("salida: motion da dx y dy de la muñeca derecha para el panel de medidas",
 test("pocos FPS (10 fps, como con CPU): un deslizamiento de −1,5 en 300 ms sigue avanzando una vez", () => {
   const x = path([[1200, 0.5], [1500, 0.35]]);
   assert.deepEqual(run("final", 2500, okThen((t) => [swipeHand(x(t))]), 10).map((a) => a.type), ["forward"]);
+});
+
+test("calibración a 1 m: el volumen pide más de 1 tamaño de mano y la postura estable 300 ms", () => {
+  const volumeHands = (y) => [
+    makeHand({ shape: "pointer", at: { x: 0.35, y }, scale2D: SCALE }),
+    makeHand({ shape: "open", handedness: "Left", at: { x: 0.7, y: 0.5 }, scale2D: SCALE }),
+  ];
+  // 0,9 tamaños: con el umbral antiguo (0,8) subía; con el calibrado (1,0) no
+  const smallY = path([[1200, 0.6], [1500, 0.6 - 0.9 * SCALE]]);
+  assert.deepEqual(run("final", 2500, okThen((t) => volumeHands(smallY(t)))), []);
+  // Colocar la mano subiéndola mientras se forma la postura (llega en 250 ms) no cuenta como «subir»
+  const placeY = path([[900, 0.7], [1150, 0.55]]);
+  const okHere = makeHand({ shape: "ok", at: { x: 0.35, y: 0.7 }, scale2D: SCALE }); // el 👌 donde empieza la mano
+  assert.deepEqual(run("final", 2500, (t) => (t < 900 ? [okHere] : volumeHands(placeY(t)))), []);
+  // Con la postura estable solo 150 ms (valor antiguo), esa misma colocación sí subía el volumen
+  const old = makeConfig("final", { holdMs: { pose: 150 } });
+  assert.deepEqual(run(old, 2500, (t) => (t < 900 ? [okHere] : volumeHands(placeY(t)))).map((a) => a.type), ["volumeUp"]);
 });

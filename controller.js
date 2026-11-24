@@ -46,6 +46,8 @@ function createRole(params, hysteresis) {
       extended: perFinger(params.ext.extended, false),
       curled: perFinger(params.ext.curled, true),
       pinch: h(params.pinch, true),
+      indexBent: h(params.okIndexBent, true),
+      thumbToIndex: h(params.thumbToIndex, true),
       tips: h(params.tips, true),
       pinkyTip: h(params.pinkyTip, true),
       thumbTuck: h(params.thumbTuck, true),
@@ -69,6 +71,8 @@ function features(role, m) {
     extended,
     curled,
     pinch: hyst.pinch.update(m.pinch),
+    indexBent: hyst.indexBent.update(m.ext.index),
+    thumbNearIndex: hyst.thumbToIndex.update(m.thumbToIndex),
     tipsTogether: hyst.tips.update((m.tips.index + m.tips.middle + m.tips.ring) / 3),
     pinkyNear: hyst.pinkyTip.update(m.tips.pinky),
     thumbTucked: hyst.thumbTuck.update(m.thumbTuck),
@@ -83,7 +87,9 @@ const openHand = (F) => fourExtended(F) && !F.tipsTogether && !F.pinch;
 const palm = (F) => openHand(F) && F.facing; // mano abierta con la palma hacia la cámara
 const openUp = (F) => openHand(F) && F.up; // mano abierta con los dedos hacia arriba
 const pointer = (F) => F.extended.index && F.curled.middle && F.curled.ring && F.curled.pinky;
-const okSign = (F) => F.pinch && F.extended.middle && F.extended.ring && F.extended.pinky && !F.tipsTogether;
+// Círculo 👌: índice medio doblado con el pulgar junto a él y los otros tres dedos estirados
+const okSign = (F) =>
+  F.indexBent && F.thumbNearIndex && F.extended.middle && F.extended.ring && F.extended.pinky && !F.tipsTogether;
 const fist = (F) => LONG_FINGERS.every((f) => F.curled[f]) && F.thumbTucked;
 const beak = (F) => F.tipsTogether && F.pinkyNear && !F.curled.index && !F.curled.middle && !F.curled.ring;
 
@@ -162,13 +168,18 @@ export function createController(config) {
     const measures = { Right: null, Left: null };
     const F = { Right: null, Left: null };
 
+    const lost = { Right: false, Left: false }; // mano perdida hace poco (dentro de la gracia)
     for (const label of ["Right", "Left"]) {
       const hand = pick(frame.hands ?? [], label);
       if (!hand) {
-        roles[label] = null; // mano perdida: rasgos e historial vuelven a empezar
+        // En un movimiento rápido MediaPipe pierde la mano unos fotogramas (77–230 ms en la calibración):
+        // durante la gracia se conservan el historial y la postura de los gestos dinámicos.
+        if (roles[label] && now - roles[label].lastSeen <= P.lostGraceMs) lost[label] = true;
+        else roles[label] = null; // mano perdida: rasgos e historial vuelven a empezar
         continue;
       }
       roles[label] ??= createRole(P, D.hysteresis);
+      roles[label].lastSeen = now;
       const m = measureHand(hand);
       measures[label] = m;
       F[label] = features(roles[label], m);
@@ -237,6 +248,7 @@ export function createController(config) {
     // Gestos dinámicos: postura estable y desplazamiento rápido, por flanco y en cada dirección
     for (const g of DYNAMIC) {
       const state = poses[g.pose];
+      if (!shapes[g.pose] && lost.Right) continue; // hueco breve de detección: se espera a que vuelva la mano
       if (!shapes[g.pose] || excluded) {
         state.since = null;
         state.prev = { neg: false, pos: false };

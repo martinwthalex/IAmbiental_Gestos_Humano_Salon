@@ -151,7 +151,7 @@ function drawResults(result) {
 // grabación) y lo pasa a dos controladores: el de la versión elegida, que actúa sobre el reproductor, y
 // uno «sombra» sin defensas, que solo sirve para medir cuánto retrasan las defensas cada acción.
 const GESTURE_NAMES = {
-  activate: "Activar (OK)",
+  activate: "Activar (círculo 👌)",
   forward: "Avanzar",
   backward: "Retroceder",
   close: "Cerrar",

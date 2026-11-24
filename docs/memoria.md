@@ -35,7 +35,7 @@ Las formas combinan estas medidas. «Mano abierta» = los cuatro dedos estirados
 
 | Gesto | Heurística | Umbrales | Por qué |
 | --- | --- | --- | --- |
-| **Activación: signo OK** (mano derecha) | pinza; corazón, anular y meñique estirados; yemas no juntas | pinza < 0,30 (sale > 0,45); mantenido 800 ms | Forma que no comparte ningún otro gesto y que casi nunca se hace sin querer. La palma abierta, que es el ejemplo del enunciado, ya está en avanzar, en el volumen y en la pausa |
+| **Activación: círculo 👌 («signo OK»)** (mano derecha) | pinza; corazón, anular y meñique estirados; yemas no juntas | pinza < 0,30 (sale > 0,45); mantenido 800 ms | Forma que no comparte ningún otro gesto y que casi nunca se hace sin querer. La palma abierta, que es el ejemplo del enunciado, ya está en avanzar, en el volumen y en la pausa |
 | **Avanzar / retroceder** | mano derecha abierta y dedos hacia arriba, y dx > 1,2 tamaños de mano en 350 ms | dx < −1,2 → avanzar (los datos no están en espejo: hacia la derecha de la persona, la x baja); dx > 1,2 → retroceder | Por velocidad y no por posición: la vuelta lenta de la mano no dispara nada |
 | **Cerrar** | los cuatro dedos doblados y el pulgar recogido | extensión < 0,95; pulgar < 0,90; mantenido 600 ms | Es la acción más «grave» (oculta el vídeo): el tiempo mínimo es más largo que en la pausa o el silencio |
 | **Volumen** | índice derecho estirado con corazón, anular y meñique doblados, más la palma izquierda hacia la cámara; dy > 0,8 en 400 ms | dy < −0,8 → subir; dy > 0,8 → bajar | Dos manos: muy difícil de hacer por casualidad |
@@ -83,8 +83,8 @@ La versión **sin defensas** son solo los gestos. Cada gesto dispara en el prime
 
 | Versión | Gesto | Aciertos (de 10) | Activaciones involuntarias (3 min) | Tiempo de reacción |
 | --- | --- | --- | --- | --- |
-| Sin defensas | Activación (OK) | ⟪⟫ | ⟪⟫ | ⟪⟫ |
-| Final | Activación (OK) | ⟪⟫ | ⟪⟫ | ⟪⟫ |
+| Sin defensas | Activación (círculo 👌) | ⟪⟫ | ⟪⟫ | ⟪⟫ |
+| Final | Activación (círculo 👌) | ⟪⟫ | ⟪⟫ | ⟪⟫ |
 | Sin defensas | Avanzar o retroceder | ⟪⟫ | ⟪⟫ | ⟪⟫ |
 | Final | Avanzar o retroceder | ⟪⟫ | ⟪⟫ | ⟪⟫ |
 | Sin defensas | Cerrar el vídeo | ⟪⟫ | ⟪⟫ | ⟪⟫ |
@@ -135,6 +135,7 @@ Durante la evaluación se graban los 21 puntos de cada mano en cada fotograma, *
 - **Etiqueta de la mano**: MediaPipe a veces confunde derecha e izquierda, y el volumen y la pausa dependen de ello.
 - **Orientación de la palma**: el signo se ha deducido de los ejes de MediaPipe y hay que comprobarlo con cada cámara.
 - **Elicitación**: los gestos propios no se eligieron con personas (§3).
+- **Nombre del gesto de activación**: «OK» es ambiguo. En la prueba piloto se hizo el pulgar arriba 👍 en vez del círculo 👌, y como el resto de la mano está cerrada el sistema lo veía como un puño (en el 100 % de los fotogramas la punta del pulgar era el punto más alto, frente al 0 % en los puños). Desde entonces la interfaz lo describe como «círculo 👌 (no el pulgar arriba 👍)».
 
 ## 8. Reflexión y uso de herramientas de IA
 

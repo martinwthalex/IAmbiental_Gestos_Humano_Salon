@@ -8,7 +8,7 @@ export const GESTURE_TYPES = ["activate", "forward", "backward", "close", "volum
 
 // Filas de la tabla del enunciado: avanzar/retroceder y subir/bajar volumen van juntos
 export const TABLE_ROWS = [
-  { label: "Activación (OK)", types: ["activate"] },
+  { label: "Activación (círculo 👌)", types: ["activate"] },
   { label: "Avanzar o retroceder", types: ["forward", "backward"] },
   { label: "Cerrar el vídeo", types: ["close"] },
   { label: "Subir o bajar el volumen", types: ["volumeUp", "volumeDown"] },

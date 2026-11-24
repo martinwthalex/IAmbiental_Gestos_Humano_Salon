@@ -52,6 +52,14 @@ También hay **retroalimentación anticipada**: el nombre del gesto que se está
 
 Despliega **Medidas (calibración)** en la página: muestra las medidas de cada mano (extensión de los dedos, pinza, yemas, orientación de la palma, desplazamiento…) y qué valor mirar en cada postura. Los umbrales están en `configs.js`.
 
+Para calibrar con datos, graba una sesión de intentos (cada gesto varias veces, con su tecla) y otra de actividad normal a la distancia real, y ejecuta:
+
+```
+node tools/calibrar.mjs grabacion-…-intencionados-….json grabacion-…-actividad-….json
+```
+
+Saca una tabla con la distribución (p10 · mediana · p90) de cada medida en cada gesto y en la actividad, los umbrales actuales y los aciertos e involuntarias al repetir las grabaciones.
+
 ## Evaluación (protocolo)
 
 Con al menos 3 personas que no hayan programado el sistema, a ≥ 1,5 m (anota la distancia):

@@ -44,7 +44,7 @@ Las formas combinan estas medidas. «Mano abierta» = los cuatro dedos estirados
 
 **Cuánto cambia cada gesto.** ±10 s por deslizamiento, como los mandos y reproductores habituales, y ±0,1 de volumen por movimiento (10 pasos de 0 a 1). Se eligió «por gesto» y no «por segundo» por dos motivos. Un cambio continuo seguiría cambiando el volumen mientras la mano tiembla o se desplaza, que es otra forma del problema de Midas. Y así cada intento es exactamente «una acción, una vez», como pide la evaluación. El coste es que los cambios grandes necesitan repetir el gesto.
 
-**Ventana de activación.** 5 s tras el OK; cada orden ejecutada la renueva, para poder encadenar órdenes sin volver a activar, y cerrar el vídeo apaga el mando. La página muestra siempre el estado («Mando en reposo», «Mando activado: N s»).
+**Ventana de activación.** 20 s tras el OK (5 s resultaron demasiado cortos al probarlo); cada orden ejecutada la renueva, para poder encadenar órdenes sin volver a activar, y cerrar el vídeo apaga el mando. La página muestra siempre el estado («Mando en reposo», «Mando activado: N s»).
 
 ## 3. Mini-elicitación
 
@@ -60,7 +60,7 @@ La versión **sin defensas** son solo los gestos. Cada gesto dispara en el prime
 
 | Defensa | Qué hace | Por qué | Coste |
 | --- | --- | --- | --- |
-| Gesto de activación | Órdenes solo en los 5 s siguientes al OK | Lo exige el enunciado. Es la que más filtra: fuera de la ventana no hay nada que filtrar | Un paso más (~0,8 s) antes de la primera orden |
+| Gesto de activación | Órdenes solo en los 20 s siguientes al OK | Lo exige el enunciado. Es la que más filtra: fuera de la ventana no hay nada que filtrar | Un paso más (~0,8 s) antes de la primera orden |
 | Tiempo mínimo («varios fotogramas», en ms) | Estáticos: 500–800 ms; dinámicos: postura estable 150 ms | Coger un vaso o tocarse la cara pasa por un puño o un pico durante muy poco tiempo. Va en ms, no en fotogramas, para que no dependa de los FPS | Más tiempo de reacción |
 | Histéresis | Umbral de entrada y otro de salida en cada medida | El ruido alrededor de un umbral no abre y cierra el gesto | Dos valores por medida que calibrar |
 | Tiempo de espera y antirrebote | 0,8 s sin órdenes tras una acción; 1 s sin la dirección contraria | La mano vuelve a su sitio después de deslizar: sin esto, cada avanzar iría seguido de un retroceder | No se pueden repetir órdenes muy rápido |

@@ -20,7 +20,7 @@ export const PARAMS = {
 
   // Tiempo mínimo (defensa «hold»), en ms. pose: postura estable antes de un gesto dinámico
   holdMs: { activate: 800, close: 600, pause: 600, mute: 500, pose: 150 },
-  activationWindowMs: 5000, // cuánto escucha el mando tras el OK (cada orden lo renueva)
+  activationWindowMs: 20000, // cuánto escucha el mando tras el OK (cada orden lo renueva)
   cooldownMs: 800, // tras una orden, ninguna otra durante este tiempo
   oppositeLockMs: 1000, // tras deslizar o mover el volumen, la dirección contraria espera esto
   minScore: 0.8, // confianza mínima de handedness

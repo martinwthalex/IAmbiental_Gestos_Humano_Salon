@@ -25,7 +25,7 @@ Los gestos de una mano se hacen con la **derecha**.
 
 | Gesto | Cómo | Acción |
 | --- | --- | --- |
-| Activar | Signo **OK** (pulgar e índice en círculo, los demás dedos estirados) durante 0,8 s | El mando escucha 5 s; cada orden los renueva |
+| Activar | Signo **OK** (pulgar e índice en círculo, los demás dedos estirados) durante 0,8 s | El mando escucha 20 s; cada orden los renueva |
 | Avanzar / retroceder | Mano abierta, dedos hacia arriba, **deslizar** hacia tu derecha o tu izquierda | ±10 s |
 | Cerrar | **Puño** durante 0,6 s | Cierra el vídeo (el botón «Reabrir vídeo» lo vuelve a mostrar) |
 | Volumen | **Índice** derecho estirado + **palma izquierda** hacia la cámara; subir o bajar la mano derecha | ±10 % |
@@ -38,7 +38,7 @@ En la versión final están todas activadas. Cada una se puede apagar por separa
 
 | Defensa | Qué hace |
 | --- | --- |
-| `activation` | Solo se aceptan órdenes en los 5 s siguientes al OK |
+| `activation` | Solo se aceptan órdenes en los 20 s siguientes al OK |
 | `hold` | Los gestos estáticos se mantienen 0,5–0,8 s; los dinámicos, con la postura estable 150 ms |
 | `hysteresis` | Dos umbrales por medida: uno para entrar y otro para salir |
 | `cooldown` | 0,8 s sin órdenes tras una acción, y 1 s sin la dirección contraria tras deslizar o cambiar el volumen |

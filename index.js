@@ -213,7 +213,7 @@ function recognizeGestures(result, now) {
 function runAction({ type, arg }) {
   switch (type) {
     case "activate":
-      logAction("activar mando", versionName === "final" ? "escucha 5 s" : "sin efecto en esta versión");
+      logAction("activar mando", versionName === "final" ? "escucha 20 s" : "sin efecto en esta versión");
       break;
     case "forward":
     case "backward":

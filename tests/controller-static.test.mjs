@@ -62,14 +62,14 @@ test("final: el puño sin activar no hace nada", () => {
   assert.equal(last.mode.label, "Mando en reposo");
 });
 
-test("final: el OK mantenido activa entre 800 y 834 ms y abre 5 s de escucha", () => {
+test("final: el OK mantenido activa entre 800 y 834 ms y abre 20 s de escucha", () => {
   const { actions, outputs } = run(createController(makeConfig("final")), [ACTIVATE]);
   assert.deepEqual(types(actions), ["activate"]);
   assert.ok(actions[0].t >= 800 && actions[0].t <= 834, `t=${actions[0].t}`);
   const at = outputs.find((o) => o.now === actions[0].t).out;
   assert.equal(at.mode.active, true);
-  assert.ok(Math.abs(at.mode.remainingMs - 5000) < 1);
-  assert.equal(at.mode.label, "Mando activado: 5 s");
+  assert.ok(Math.abs(at.mode.remainingMs - 20000) < 1);
+  assert.equal(at.mode.label, "Mando activado: 20 s");
 });
 
 test("final: OK y después puño 700 ms → cerrar entre 600 y 634 ms tras empezar el puño, y el mando se apaga", () => {
@@ -80,15 +80,15 @@ test("final: OK y después puño 700 ms → cerrar entre 600 y 634 ms tras empez
   assert.equal(last.mode.active, false);
 });
 
-test("final: la ventana caduca a los 5 s sin órdenes y una orden la renueva", () => {
-  const idle = run(createController(makeConfig("final")), [ACTIVATE, { ms: 5100, hands: () => [] }]);
+test("final: la ventana caduca a los 20 s sin órdenes y una orden la renueva", () => {
+  const idle = run(createController(makeConfig("final")), [ACTIVATE, { ms: 20100, hands: () => [] }]);
   assert.equal(idle.last.mode.active, false);
 
   const c = createController(makeConfig("final"));
   const { actions, outputs } = run(c, [ACTIVATE, { ms: 3000, hands: () => [] }, { ms: 700, hands: () => [R("beak")] }]);
   assert.deepEqual(types(actions), ["activate", "mute"]);
   const atMute = outputs.find((o) => o.now === actions[1].t).out;
-  assert.ok(Math.abs(atMute.mode.remainingMs - 5000) < 1);
+  assert.ok(Math.abs(atMute.mode.remainingMs - 20000) < 1);
 });
 
 test("tiempo mínimo: un puño de 300 ms tras activar no cierra", () => {

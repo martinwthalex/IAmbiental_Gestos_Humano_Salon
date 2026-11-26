@@ -1,8 +1,6 @@
 # P2 · El mando gestual del salón — Memoria
 
-> **BORRADOR.** Lo marcado con ⟪…⟫ hay que rellenarlo con datos reales (evaluación con personas, distancia, cámara…). La reflexión final la tiene que escribir el autor. Máximo 10 páginas al pasarlo a PDF.
-
-Autor: ⟪nombre⟫ · Inteligencia Ambiental · Máster Universitario en Inteligencia Artificial Aplicada (UC3M) · Noviembre 2026
+Autor: Alejandro Martín Martínez · Inteligencia Ambiental · Máster Universitario en Inteligencia Artificial Aplicada (UC3M) · Noviembre 2026
 
 ## 1. El sistema
 
@@ -51,7 +49,7 @@ Las formas combinan estas medidas. «Mano abierta» = los cuatro dedos estirados
 
 ### 2.1 Calibración con datos
 
-Los umbrales de partida eran razonables con manos sintéticas, pero fallaban con la mano real. Se calibraron con dos grabaciones del autor a **1 m** ⟪motivo de no usar 1,5 m: …⟫. La primera tiene 3–9 intentos de cada gesto, cada uno marcado con su tecla; la segunda, 2,2 min de actividad normal. `tools/calibrar.mjs` calcula la distribución (p10 · mediana · p90) de cada medida en cada gesto y en la actividad, y repite las grabaciones con cada configuración. Lo que se encontró:
+Los umbrales de partida eran razonables con manos sintéticas, pero fallaban con la mano real. Se calibraron con dos grabaciones del autor a **1 m**, la distancia más realista entre el sofá y la pantalla en el salón y la habitación donde se usa. La primera tiene 3–9 intentos de cada gesto, cada uno marcado con su tecla; la segunda, 2,2 min de actividad normal. `tools/calibrar.mjs` calcula la distribución (p10 · mediana · p90) de cada medida en cada gesto y en la actividad, y repite las grabaciones con cada configuración. Lo que se encontró:
 
 - **«OK» es ambiguo.** En la prueba piloto se hizo el pulgar arriba 👍 y no el círculo 👌. Con el resto de la mano cerrada, el sistema lo veía como un puño en el 100 % de los fotogramas, y en la versión final el mando no se activaba nunca. La interfaz ahora dice «círculo 👌 (no el pulgar arriba 👍)».
 - **Círculo 👌 a 1 m.** La pinza a la punta del índice sale 0,58–0,72 aunque los dedos se toquen: el modelo no resuelve el contacto a esa distancia. En cambio, el índice medio doblado (extensión ≈ 1,00, frente a ≈ 1,30 en cualquier mano abierta) y el pulgar cerca de algún punto del índice (≈ 0,49) lo separan bien. Esta regla recoge el 94,5 % de los fotogramas del círculo, ninguno de los demás gestos y el 0,9 % de la actividad, en fotogramas sueltos que el tiempo mínimo descarta.
@@ -89,11 +87,11 @@ La versión **sin defensas** son solo los gestos. Cada gesto dispara en el prime
 | Exclusión entre gestos | Si encajan dos gestos, no cuenta ninguno; avanzar no cuenta con la palma izquierda levantada | Las transiciones entre posturas pasan por formas intermedias | Hace falta una postura «limpia» |
 | Quietud | Los estáticos solo cuentan con la muñeca casi quieta (< 1,5 tamaños de mano/s) | Al hablar, las manos se mueven mientras cambian de forma | Falla con temblor o si la persona se mueve |
 
-**Retroalimentación anticipada**: la página muestra el gesto que se está reconociendo y una barra que se llena durante el tiempo mínimo. Así la persona puede abortar cambiando la mano. Como depende de que la persona la vea, no se puede medir en la repetición; ⟪valoración cualitativa de los participantes⟫.
+**Retroalimentación anticipada**: la página muestra el gesto que se está reconociendo y una barra que se llena durante el tiempo mínimo. Así la persona puede abortar cambiando la mano. Como depende de que la persona la vea, no se puede medir en la repetición. Los tres participantes opinaron que la barra se entendía bien y que el tiempo que tarda en llenarse era el adecuado.
 
 ## 5. Evaluación
 
-**Participantes**: 3 personas que no habían programado el sistema (P1, P2, P3; ⟪edad, mano dominante, gafas⟫). **Condiciones**: a 1 m de la cámara, ⟪cámara y luz⟫, 52–58 fps con el delegado GPU (medido en las grabaciones). Se grabó el 25-nov-2026.
+**Participantes**: 3 personas que no habían programado el sistema (P1, P2, P3; 22 años, los tres diestros, uno con gafas). **Condiciones**: a 1 m de la cámara integrada del mismo portátil para todos, con luz artificial para P1 y P2 y luz natural para P3, 52–58 fps con el delegado GPU (medido en las grabaciones). Se grabó el 25-nov-2026.
 
 **Protocolo**: cada persona hizo, con la versión final, **3 intentos de cada gesto** (24 intentos; avanzar y retroceder, y subir y bajar, cuentan por separado), marcando el inicio de cada intento con una tecla, y una sesión de **actividad normal** (2,0, 2,5 y 1,0 min; 5,5 min en total). El mando se activa con el 👌 al principio: los tres primeros intentos son de activación. Todo se grabó (solo los puntos de las manos). La versión **sin defensas** se evaluó repitiendo esas mismas grabaciones con su configuración (§6), así que recibe exactamente los mismos movimientos.
 
@@ -173,7 +171,7 @@ Durante la evaluación se graban los 21 puntos de cada mano en cada fotograma, *
 
 - **Personas zurdas**: los papeles de las manos son fijos (las órdenes con la derecha). Habría que intercambiarlos con una opción de configuración.
 - **Varias personas**: se usa la mano con más confianza de cada etiqueta, pero no se sabe de quién es. Una segunda persona puede dar órdenes o romper un gesto.
-- **Distancia**: se usó 1 m y no los 1,5 m del enunciado ⟪motivo⟫. Incluso a 1 m, el contacto entre las puntas del pulgar y el índice no se resuelve (§2.1), y con los dedos agrupados (pico) MediaPipe pierde la mano en muchos fotogramas.
+- **Distancia**: se usó 1 m y no los 1,5 m del enunciado, porque era la distancia realista en el salón y la habitación donde se usa. Incluso a 1 m, el contacto entre las puntas del pulgar y el índice no se resuelve (§2.1), y con los dedos agrupados (pico) MediaPipe pierde la mano en muchos fotogramas.
 - **Protocolo reducido**: 3 intentos por gesto y persona (no 10), actividad de 1–2,5 min (no 3) y la versión sin defensas evaluada por repetición. Con 9 intentos por gesto, un acierto más o menos mueve el porcentaje 11 puntos.
 - **Estado del mando poco visible**: el indicador «Mando en reposo» no bastó; tras cerrar, nadie se dio cuenta de que el mando se había apagado (§5).
 - **Gestos con nombre ambiguo**: «OK» (👍 o 👌) y «pico cerrado» (con o sin tocar el pulgar) se hicieron de formas distintas a las programadas. Una demostración visual antes de empezar ayudaría más que la descripción.

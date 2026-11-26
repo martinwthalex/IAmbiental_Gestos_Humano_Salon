@@ -75,6 +75,14 @@ Con al menos 3 personas que no hayan programado el sistema, a ≥ 1,5 m (anota l
 
 El registro de acciones de la plantilla (CSV) sigue funcionando igual y sirve para contrastar.
 
+Para sacar en CSV todas las tablas de la memoria (tabla del enunciado, diagnóstico sin activación, ablación, por participante y reproducibilidad), evaluando todas las configuraciones con las mismas grabaciones:
+
+```
+node tools/resultados.mjs docs/resultados-evaluacion.csv grabacion-P1-….json grabacion-P2-….json …
+```
+
+`docs/resultados-evaluacion.csv` contiene los resultados de la evaluación con P1–P3.
+
 Las grabaciones solo contienen los puntos de las manos, no imágenes. Para probar `replay.html` sin cámara: `node tools/demo-recording.mjs` genera grabaciones **sintéticas** (las dos sesiones con cada versión) en `grabaciones/`. No son datos de la evaluación.
 
 ## Pruebas

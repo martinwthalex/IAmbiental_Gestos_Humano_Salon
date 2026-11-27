@@ -91,69 +91,65 @@ La versión **sin defensas** son solo los gestos. Cada gesto dispara en el prime
 
 ## 5. Evaluación
 
-**Participantes**: 3 personas que no habían programado el sistema (P1, P2, P3; 22 años, los tres diestros, uno con gafas). **Condiciones**: a 1 m de la cámara integrada del mismo portátil para todos, con luz artificial para P1 y P2 y luz natural para P3, 52–58 fps con el delegado GPU (medido en las grabaciones). Se grabó el 25-nov-2026.
+**Participantes**: 3 personas que no habían programado el sistema (P1, P2, P3; 22 años, los tres diestros, uno con gafas). **Condiciones**: a 1 m de la cámara integrada del mismo portátil para todos, con luz artificial para P1 y P2 y luz natural para P3, 24–49 fps con el delegado GPU (medido en las grabaciones). Se grabó el 27-nov-2026.
 
-**Protocolo**: cada persona hizo, con la versión final, **3 intentos de cada gesto** (24 intentos; avanzar y retroceder, y subir y bajar, cuentan por separado), marcando el inicio de cada intento con una tecla, y una sesión de **actividad normal** (2,0, 2,5 y 1,0 min; 5,5 min en total). El mando se activa con el círculo al principio: los tres primeros intentos son de activación. Todo se grabó (solo los puntos de las manos). La versión **sin defensas** se evaluó repitiendo esas mismas grabaciones con su configuración (§6), así que recibe exactamente los mismos movimientos.
+**Protocolo**: cada persona hizo, con la versión final, unos **5 intentos de cada gesto** (112 en total: 32 de P1 y 40 de P2 y de P3; avanzar y retroceder, y subir y bajar, cuentan por separado), marcando el inicio de cada intento con una tecla, y una sesión de **actividad normal** (2,4, 2,3 y 2,1 min; 6,8 min en total). Se les pidió que encendieran el mando con el círculo al empezar y cada vez que el indicador mostrara «Mando en reposo». Todo se grabó (solo los puntos de las manos). La versión **sin defensas** se evaluó repitiendo esas mismas grabaciones con su configuración (§6), así que recibe exactamente los mismos movimientos.
 
 **Medidas**:
 - Acierto: exactamente una acción en el intento, y la correcta.
 - Involuntaria: cualquier acción en la sesión de actividad.
 - Tiempo de reacción: desde que la versión sin defensas habría reconocido el gesto hasta que actúa la versión evaluada. Mide la latencia que añaden las defensas, sin la de la cámara ni la del modelo (mediana de los aciertos).
 
-| Versión | Gesto | Aciertos | Activaciones involuntarias (5,5 min) | Tiempo de reacción |
+| Versión | Gesto | Aciertos | Activaciones involuntarias (6,8 min) | Tiempo de reacción |
 | --- | --- | --- | --- | --- |
-| Sin defensas | Activación (círculo) | 4/9 | 34 | 0 ms · inmediato |
-| Final | Activación (círculo) | 8/9 | 0 | 1191 ms · más de medio segundo |
-| Sin defensas | Avanzar o retroceder | 4/18 | 12 | 0 ms · inmediato |
-| Final | Avanzar o retroceder | 12/18 | 0 | 0 ms · inmediato |
-| Sin defensas | Cerrar el vídeo | 1/9 | 214 | 0 ms · inmediato |
-| Final | Cerrar el vídeo | 3/9 | 0 | 985 ms · más de medio segundo |
-| Sin defensas | Subir o bajar el volumen | 0/18 | 1 | – |
-| Final | Subir o bajar el volumen | 0/18 | 0 | – |
-| Sin defensas | Pausar / reanudar | 1/9 | 4 | 0 ms · inmediato |
-| Final | Pausar / reanudar | 0/9 | 0 | – |
-| Sin defensas | Silenciar | 3/9 | 281 | 0 ms · inmediato |
-| Final | Silenciar | 0/9 | 0 | – |
-| **Sin defensas** | **Total** | **13/72 (18 %)** | **512 (≈ 93/min)** | |
-| **Final** | **Total** | **23/72 (32 %)** | **0** | |
+| Sin defensas | Activación (círculo) | 7/13 | 24 | 0 ms · inmediato |
+| Final | Activación (círculo) | 13/13 | 0 | 1119 ms · más de medio segundo |
+| Sin defensas | Avanzar o retroceder | 0/32 | 12 | – |
+| Final | Avanzar o retroceder | 18/32 | 0 | 0 ms · inmediato |
+| Sin defensas | Cerrar el vídeo | 9/15 | 95 | 0 ms · inmediato |
+| Final | Cerrar el vídeo | 13/15 | 0 | 1013 ms · más de medio segundo |
+| Sin defensas | Subir o bajar el volumen | 2/25 | 1 | 0 ms · inmediato |
+| Final | Subir o bajar el volumen | 14/25 | 0 | 0 ms · inmediato |
+| Sin defensas | Pausar / reanudar | 4/13 | 31 | 0 ms · inmediato |
+| Final | Pausar / reanudar | 12/13 | 0 | 926 ms · más de medio segundo |
+| Sin defensas | Silenciar | 7/14 | 157 | 0 ms · inmediato |
+| Final | Silenciar | 14/14 | 0 | 835 ms · más de medio segundo |
+| **Sin defensas** | **Total** | **29/112 (26 %)** | **296 (≈ 44/min)** | |
+| **Final** | **Total** | **84/112 (75 %)** | **0** | |
 
-Por persona, la versión final acierta 9/24, 9/24 y 5/24; sin defensas, 7/24, 3/24 y 3/24, con 214, 186 y 112 acciones involuntarias. En la fila de activación, las «involuntarias» sin defensas son círculos detectados durante la actividad: en esa versión no bloquean nada.
+Por persona, la versión final acierta 15/32, 30/40 y 39/40; sin defensas, 6/32, 10/40 y 13/40, con 196, 74 y 26 acciones involuntarias. En la fila de activación, las «involuntarias» sin defensas son círculos detectados durante la actividad: en esa versión no bloquean nada, y no cuentan en el total.
 
 **Diagnóstico: la final sin el gesto de activación** (mismas grabaciones). Sirve para separar si un gesto no se reconoce o si el mando estaba en reposo:
 
 | Gesto | Círculo | Avanzar o retroceder | Cerrar | Volumen | Pausar | Silenciar | Total | Involuntarias |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Final sin activación | 8/9 | 12/18 | 9/9 | 15/18 | 9/9 | 4/9 | **57/72 (79 %)** | 20 |
+| Final sin activación | 13/13 | 19/32 | 15/15 | 14/25 | 12/13 | 14/14 | **87/112 (78 %)** | 3 |
 
 **Ablación** (todas las configuraciones con la misma entrada):
 
 | Configuración | Aciertos | Acciones involuntarias | Activaciones del mando involuntarias |
 | --- | --- | --- | --- |
-| Final | 23/72 | 0 | 0 |
-| Final sin gesto de activación | 57/72 | 20 | – |
-| Final sin tiempo mínimo | 8/72 | 20 | 8 |
-| Final sin histéresis | 23/72 | 0 | 0 |
-| Final sin tiempo de espera y antirrebote | 19/72 | 0 | 0 |
-| Final sin confianza de la mano | 22/72 | 0 | 0 |
-| Final sin exclusión entre gestos | 23/72 | 0 | 0 |
-| Final sin quietud | 24/72 | 0 | 0 |
-| Sin defensas | 13/72 | 512 | 34 |
+| Final | 84/112 | 0 | 0 |
+| Final sin gesto de activación | 87/112 | 3 | – |
+| Final sin tiempo mínimo | 31/112 | 8 | 4 |
+| Final sin histéresis | 78/112 | 0 | 0 |
+| Final sin tiempo de espera y antirrebote | 80/112 | 0 | 0 |
+| Final sin confianza de la mano | 85/112 | 0 | 0 |
+| Final sin exclusión entre gestos | 84/112 | 0 | 0 |
+| Final sin quietud | 71/112 | 0 | 0 |
+| Sin defensas | 29/112 | 296 | 24 |
 
-Barrido del tiempo mínimo (versión final): ×0 → 8/72 y 20 involuntarias; ×0,5 → 24/72 y 0; ×1 → 23/72 y 0; ×1,5 → 20/72 y 0.
+Barrido del tiempo mínimo (versión final): ×0 → 31/112 y 8 involuntarias; ×0,5 → 79/112 y 0; ×1 → 84/112 y 0; ×1,5 → 40/112 y 0.
 
 **Análisis: qué falla, cuándo y por qué**
 
-1. **El mando en reposo después de cerrar causa 42 de los 49 fallos de la versión final (86 %).** Por diseño, cerrar el vídeo apaga el mando. En las tres sesiones ocurrió lo mismo: el primer puño acierta, el vídeo se cierra y los participantes siguieron con los demás gestos sin volver a hacer el círculo ni fijarse en el indicador «Mando en reposo». Los 14 intentos siguientes de cada persona (los otros dos puños, el volumen, la pausa y el silencio) se hicieron con el mando apagado. Sin la activación, las mismas grabaciones dan 57/72 (79 %): los gestos se reconocen; lo que falló fue un cambio de estado que el usuario no ve. Es el coste de la defensa de activación: añade un estado que hay que vigilar. Mejoras posibles: que cerrar no apague el mando, o avisar del cambio de forma más visible (sonido, color de toda la pantalla).
-2. **Los 7 fallos restantes con el mando activo**:
-   - Retroceder de P3 (3/3) por pérdida de la mano: el revés hace que MediaPipe la pierda 243–297 ms, algo más que los 250 ms tolerados (§2).
-   - Un avanzar de P1: la mano se perdió 1,5 s.
-   - Dos deslizamientos cortos: |dx| 1,17 y 1,01, con umbral 1,2.
-   - Un círculo de P3 mantenido unos 0,6 s, cuando hacen falta 0,8.
-3. **Silencio (4/9 incluso sin activación).** P1 hizo otro «pico»: los dedos juntos y estirados sin tocar el pulgar (yemas a 0,96 del pulgar). El sistema lo veía como una mano abierta. Igual que «OK», «pico cerrado» se interpreta de formas distintas. En P2 y P3, con los dedos agrupados, MediaPipe pierde la mano en muchos fotogramas, y en los gestos estáticos perder la mano reinicia el tiempo mínimo.
-4. **Volumen (15/18 sin activación).** Los fallos son dobles acciones: la vuelta de la mano llega después del bloqueo de 1 s y cuenta como la orden contraria.
-5. **Involuntarias sin defensas: 512 en 5,5 min**, casi todas silenciar (281) y cerrar (214). Es la forma de puño o de pico que tiene la mano en reposo o al sujetar algo. Con los umbrales calibrados, más permisivos, y sin histéresis ni tiempo mínimo, cualquier mano medio cerrada dispara. Con las defensas: 0.
-6. **Qué aporta cada defensa.** Las dos que importan son la **activación** (sin ella, 20 involuntarias) y el **tiempo mínimo** (sin él, 20 involuntarias, 8 activaciones del mando sin querer y los aciertos caen a 8/72 porque cada intento dispara varias veces). El tiempo de espera y antirrebote sube 4 aciertos (evita dobles acciones) y la confianza de la mano, 1. Con estos datos, la **histéresis** y la **exclusión** no cambian nada: el tiempo mínimo ya estabiliza los gestos. La **quietud** cuesta 1 acierto sin beneficio medible aquí.
-7. **Tiempo de reacción.** Los gestos estáticos tardan 1,0–1,2 s, que es su tiempo mínimo (0,6–0,8 s) más lo que tarda la mano en quedarse quieta. Los dinámicos no añaden latencia: la espera está en la postura previa, no en el movimiento.
+1. **El mando en reposo ya casi no influye: 3 de los 28 fallos.** En una primera ronda los participantes no volvían a encender el mando después de cerrar el vídeo, y la mayoría de los intentos se hicieron con el mando apagado. En esta se les pidió hacerlo. P2 y P3 lo hicieron siempre, al empezar el intento. P1 hizo 6 intentos con el mando en reposo: 4 porque la ventana de 20 s caducó mientras fallaban sus deslizamientos (sin órdenes ejecutadas no se renueva) y 2 después de cerrar. Sin la activación se recuperan 3 (87/112), a cambio de 3 involuntarias. El coste de la activación es un estado que hay que vigilar; mejoras posibles: que cerrar no apague el mando, o avisar del cambio de forma más visible (sonido, color de toda la pantalla).
+2. **Dobles acciones: 10 fallos** (8 de volumen y 2 de deslizar, 9 de ellos de P2). La persona repite el movimiento en el mismo sentido 1,1–2 s después del primero, por ejemplo para subir más de un paso. No es la vuelta de la mano: el bloqueo de la dirección contraria funciona. La medida «exactamente una acción» lo cuenta como fallo, aunque en el volumen el resultado sea el que la persona buscaba.
+3. **Deslizamientos de P1 (2/12).** P1 desliza con los dedos juntos, y el sistema lee a menudo esa mano como un «pico» (en dos intentos de avanzar llegó a silenciar). En los fotogramas en que sí es una mano abierta, la muñeca recorre como mucho 0,9–1,1 tamaños de mano en 350 ms, por debajo del umbral de 1,2. Sus otros 4 fallos (3 de volumen y 1 de pausa) son posturas que apenas se mantuvieron: la postura correcta aparece en el 5–25 % de los fotogramas del intento.
+4. **Un retroceder de P2 cuando se pedía avanzar**: deslizó hacia el lado contrario.
+5. **Involuntarias sin defensas: 296 en 6,8 min (≈ 44/min)**, sobre todo silenciar (157) y cerrar (95), más 24 activaciones. Es la forma de puño o de pico que tiene la mano en reposo o al sujetar algo. Con los umbrales calibrados, más permisivos, y sin histéresis ni tiempo mínimo, cualquier mano medio cerrada dispara. Con las defensas: 0.
+6. **Qué aporta cada defensa.** El **tiempo mínimo** es la que más importa: sin él, 8 involuntarias, 4 activaciones del mando sin querer y los aciertos caen a 31/112 porque cada intento dispara varias veces. El barrido muestra que el valor elegido es el mejor: a ×0,5 bajan los aciertos (79) y a ×1,5 caen a 40, porque la gente no mantiene el gesto tanto tiempo. La **quietud** suma 13 aciertos (sin ella, los gestos estáticos disparan durante la transición), la **histéresis** 6 y el **tiempo de espera y antirrebote** 4. La **activación** evita 3 involuntarias a cambio de 3 aciertos. La **confianza de la mano** cuesta 1 acierto y la **exclusión** no cambia nada con estos datos.
+7. **Tiempo de reacción.** Los gestos estáticos tardan 0,8–1,1 s, que es su tiempo mínimo (0,5–0,8 s) más lo que tarda la mano en quedarse quieta. Los dinámicos no añaden latencia: la espera está en la postura previa, no en el movimiento.
 8. **Reproducibilidad.** En las 6 grabaciones, la repetición con la versión final da exactamente las acciones registradas en vivo.
 
 ## 6. Extra: grabar y repetir
@@ -172,8 +168,8 @@ Durante la evaluación se graban los 21 puntos de cada mano en cada fotograma, *
 - **Personas zurdas**: los papeles de las manos son fijos (las órdenes con la derecha). Habría que intercambiarlos con una opción de configuración.
 - **Varias personas**: se usa la mano con más confianza de cada etiqueta, pero no se sabe de quién es. Una segunda persona puede dar órdenes o romper un gesto.
 - **Distancia**: se usó 1 m y no los 1,5 m del enunciado, porque era la distancia realista en el salón y la habitación donde se usa. Incluso a 1 m, el contacto entre las puntas del pulgar y el índice no se resuelve (§2.1), y con los dedos agrupados (pico) MediaPipe pierde la mano en muchos fotogramas.
-- **Protocolo reducido**: 3 intentos por gesto y persona (no 10), actividad de 1–2,5 min (no 3) y la versión sin defensas evaluada por repetición. Con 9 intentos por gesto, un acierto más o menos mueve el porcentaje 11 puntos.
-- **Estado del mando poco visible**: el indicador «Mando en reposo» no bastó; tras cerrar, nadie se dio cuenta de que el mando se había apagado (§5).
+- **Protocolo reducido**: unos 5 intentos por gesto y persona (no 10), actividad de 2,1–2,4 min (no 3) y la versión sin defensas evaluada por repetición. Con 13–15 intentos por gesto, un acierto más o menos mueve el porcentaje 7–8 puntos.
+- **Estado del mando poco visible**: el indicador «Mando en reposo» no bastó; en una primera ronda, tras cerrar, nadie se dio cuenta de que el mando se había apagado, y hubo que pedir expresamente que lo volvieran a encender (§5).
 - **Gestos con nombre ambiguo**: «OK» (pulgar arriba o círculo) y «pico cerrado» (con o sin tocar el pulgar) se hicieron de formas distintas a las programadas. Una demostración visual antes de empezar ayudaría más que la descripción.
 - **Iluminación**: con poca luz bajan la confianza y los FPS; la defensa de confianza descarta más manos.
 - **Temblor y movilidad reducida**: la quietud y el tiempo mínimo penalizan el temblor, y el pico y el OK piden destreza en los dedos.

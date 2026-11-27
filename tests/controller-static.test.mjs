@@ -28,7 +28,7 @@ function run(controller, segments, fps = FPS) {
 const types = (actions) => actions.map((a) => a.type);
 const ACTIVATE = { ms: 900, hands: () => [R("ok")] }; // OK 900 ms: activa a los 800 ms
 
-// Círculo 👌 con la punta del pulgar a una distancia relativa dada de la punta del índice (la más cercana)
+// Círculo con la punta del pulgar a una distancia relativa dada de la punta del índice (la más cercana)
 function okWithThumbAt(ratio) {
   const hand = R("ok");
   const size = Math.hypot(hand.world[9].x - hand.world[0].x, hand.world[9].y - hand.world[0].y, hand.world[9].z - hand.world[0].z);
@@ -62,12 +62,12 @@ test("final: el puño sin activar no hace nada", () => {
   assert.equal(last.mode.label, "Mando en reposo");
 });
 
-test("final: el círculo 👌 «real» a 1 m (pulgar junto al índice sin tocar la punta) también activa", () => {
+test("final: el círculo «real» a 1 m (pulgar junto al índice sin tocar la punta) también activa", () => {
   const { actions } = run(createController(makeConfig("final")), [{ ms: 900, hands: () => [R("okLoose")] }]);
   assert.deepEqual(types(actions), ["activate"]);
 });
 
-test("el círculo 👌 no se confunde con el puño, el índice del volumen ni la mano abierta", () => {
+test("el círculo no se confunde con el puño, el índice del volumen ni la mano abierta", () => {
   for (const shape of ["fist", "pointer", "open", "beak"]) {
     const { actions } = run(createController(makeConfig("final")), [{ ms: 1500, hands: () => [R(shape)] }]);
     assert.ok(!types(actions).includes("activate"), shape);
@@ -108,7 +108,7 @@ test("tiempo mínimo: un puño de 300 ms tras activar no cierra", () => {
   assert.deepEqual(types(actions), ["activate"]);
 });
 
-test("histéresis: un pulgar que oscila a 0,67 / 0,73 del índice sigue siendo un 👌 en la final; sin defensas da varios", () => {
+test("histéresis: un pulgar que oscila a 0,67 / 0,73 del índice sigue siendo un círculo en la final; sin defensas da varios", () => {
   const wobble = { ms: 1000, hands: (t) => [okWithThumbAt(Math.round(t / (1000 / FPS)) % 2 ? 0.73 : 0.67)] };
   const final = run(createController(makeConfig("final")), [ACTIVATE, wobble]);
   assert.deepEqual(types(final.actions), ["activate"]);

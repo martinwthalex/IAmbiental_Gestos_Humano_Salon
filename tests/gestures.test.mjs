@@ -31,7 +31,7 @@ test("pinza: OK < 0,3 con el corazón lejos del pulgar; abierta > 0,6", () => {
   assert.ok(pinchRatio(makeHand({ shape: "open" }).world) > 0.6);
 });
 
-test("círculo 👌 a 1 m: la pinza a la punta es grande, pero el pulgar queda cerca del índice", () => {
+test("círculo a 1 m: la pinza a la punta es grande, pero el pulgar queda cerca del índice", () => {
   const loose = makeHand({ shape: "okLoose" }).world;
   assert.ok(pinchRatio(loose) > 0.5, `pinza ${pinchRatio(loose)}`);
   assert.ok(thumbToIndex(loose) < 0.5, `pulgar→índice ${thumbToIndex(loose)}`);

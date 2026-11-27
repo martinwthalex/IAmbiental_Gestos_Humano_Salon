@@ -12,9 +12,9 @@ export const PARAMS = {
     curled: { enter: 0.95, exit: 1.05 }, // por debajo → dedo doblado
   },
   pinch: { enter: 0.3, exit: 0.45 }, // pinza pulgar–índice (4–8): una mano con pinza no es «mano abierta»
-  // Círculo 👌 (calibrado con grabaciones a 1 m): índice medio doblado y pulgar junto al índice
-  okIndexBent: { enter: 1.12, exit: 1.18 }, // extensión del índice por debajo (en el 👌 ≈ 1,00; abierto ≈ 1,30)
-  thumbToIndex: { enter: 0.65, exit: 0.75 }, // punta del pulgar al PIP/DIP/punta del índice (en el 👌 ≈ 0,49)
+  // Círculo (calibrado con grabaciones a 1 m): índice medio doblado y pulgar junto al índice
+  okIndexBent: { enter: 1.12, exit: 1.18 }, // extensión del índice por debajo (en el círculo ≈ 1,00; abierto ≈ 1,30)
+  thumbToIndex: { enter: 0.65, exit: 0.75 }, // punta del pulgar al PIP/DIP/punta del índice (en el círculo ≈ 0,49)
   tips: { enter: 0.65, exit: 0.8 }, // media de las yemas de índice, corazón y anular al pulgar (pico; calibrado a 1 m: mediana 0,50)
   pinkyTip: { enter: 0.9, exit: 1.05 }, // yema del meñique al pulgar (pico; calibrado a 1 m: mediana 0,68)
   thumbTuck: { enter: 0.9, exit: 1.05 }, // punta del pulgar al MCP del corazón (puño)

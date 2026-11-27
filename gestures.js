@@ -67,7 +67,7 @@ export function tipsToThumb(world) {
   return out;
 }
 
-// Pulgar junto al índice (círculo 👌): distancia mínima de la punta del pulgar al PIP, DIP o punta del
+// Pulgar junto al índice (círculo): distancia mínima de la punta del pulgar al PIP, DIP o punta del
 // índice. A 1 m el modelo no ve bien el contacto exacto de las dos puntas (la pinza 4–8 sale ≈ 0,6 en la
 // calibración), pero el pulgar sí queda cerca de algún punto del índice.
 export function thumbToIndex(world) {

@@ -125,7 +125,7 @@ test("calibración a 1 m: el volumen pide más de 1 tamaño de mano y la postura
   assert.deepEqual(run("final", 2500, okThen((t) => volumeHands(smallY(t)))), []);
   // Colocar la mano subiéndola mientras se forma la postura (llega en 250 ms) no cuenta como «subir»
   const placeY = path([[900, 0.7], [1150, 0.55]]);
-  const okHere = makeHand({ shape: "ok", at: { x: 0.35, y: 0.7 }, scale2D: SCALE }); // el 👌 donde empieza la mano
+  const okHere = makeHand({ shape: "ok", at: { x: 0.35, y: 0.7 }, scale2D: SCALE }); // el círculo donde empieza la mano
   assert.deepEqual(run("final", 2500, (t) => (t < 900 ? [okHere] : volumeHands(placeY(t)))), []);
   // Con la postura estable solo 150 ms (valor antiguo), esa misma colocación sí subía el volumen
   const old = makeConfig("final", { holdMs: { pose: 150 } });

@@ -87,7 +87,7 @@ const openHand = (F) => fourExtended(F) && !F.tipsTogether && !F.pinch;
 const palm = (F) => openHand(F) && F.facing; // mano abierta con la palma hacia la cámara
 const openUp = (F) => openHand(F) && F.up; // mano abierta con los dedos hacia arriba
 const pointer = (F) => F.extended.index && F.curled.middle && F.curled.ring && F.curled.pinky;
-// Círculo 👌: índice medio doblado con el pulgar junto a él y los otros tres dedos estirados
+// Círculo: índice medio doblado con el pulgar junto a él y los otros tres dedos estirados
 const okSign = (F) =>
   F.indexBent && F.thumbNearIndex && F.extended.middle && F.extended.ring && F.extended.pinky && !F.tipsTogether;
 const fist = (F) => LONG_FINGERS.every((f) => F.curled[f]) && F.thumbTucked;

@@ -21,7 +21,7 @@ if (!intentFile) {
 const load = (file) => parseRecording(JSON.parse(readFileSync(file, "utf8")));
 
 const NAMES = {
-  activate: "círculo 👌",
+  activate: "círculo",
   forward: "avanzar",
   backward: "retroceder",
   close: "puño",

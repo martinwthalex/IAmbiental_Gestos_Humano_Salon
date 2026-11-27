@@ -25,7 +25,7 @@ Los gestos de una mano se hacen con la **derecha**.
 
 | Gesto | Cómo | Acción |
 | --- | --- | --- |
-| Activar | **Círculo 👌**: pulgar e índice en círculo y los demás dedos estirados (no el pulgar arriba 👍), durante 0,8 s | El mando escucha 20 s; cada orden los renueva |
+| Activar | **Círculo**: pulgar e índice en círculo y los demás dedos estirados (no el pulgar arriba), durante 0,8 s | El mando escucha 20 s; cada orden los renueva |
 | Avanzar / retroceder | Mano abierta, dedos hacia arriba, **deslizar** hacia tu derecha o tu izquierda | ±10 s |
 | Cerrar | **Puño** durante 0,6 s | Cierra el vídeo (el botón «Reabrir vídeo» lo vuelve a mostrar) |
 | Volumen | **Índice** derecho estirado + **palma izquierda** hacia la cámara; subir o bajar la mano derecha | ±10 % |
